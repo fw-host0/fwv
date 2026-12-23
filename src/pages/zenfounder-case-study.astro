@@ -89,7 +89,8 @@ const ld = JSON.stringify({
     tbody th { font-family: var(--display); font-size: 1.125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--black); border-bottom-width: 1px; }
     .before { color: rgba(15,15,15,0.55); }
     .after { color: #2a8437; }
-    .change { font-size: 1.25rem; color: #2a8437; }
+    .change { color: #2a8437; }
+    .change.note { font-size: 1.25rem; }
     .result { background: var(--black); color: var(--white); border-radius: 8px; padding: 2.25rem; margin: 3rem 0; }
     .label { font-family: var(--mono); font-size: 0.875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
     .result .label, .signal .label { color: var(--accent); }
@@ -126,7 +127,7 @@ const ld = JSON.stringify({
       thead th { font-size: 0.7rem; letter-spacing: 0.04em; }
       tbody th { font-size: 0.95rem; }
       td { font-size: 1.25rem; padding-right: 0.5rem; }
-      .change { font-size: 0.95rem; letter-spacing: 0; }
+      .change.note { font-size: 0.95rem; letter-spacing: 0; }
       .signal { grid-template-columns: 1fr; gap: 1.5rem; }
       .result, .signal { padding: 1.5rem; }
     }
@@ -169,7 +170,7 @@ const ld = JSON.stringify({
         <thead><tr><th scope="col">Platform</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
         <tbody>
           {rows.map((r) => (
-            <tr><th scope="row">{r.name}</th><td class="before">{r.before}</td><td class="after">{r.after}</td><td class="change">{r.change}</td></tr>
+            <tr><th scope="row">{r.name}</th><td class="before">{r.before}</td><td class="after">{r.after}</td><td class:list={["change", { note: !r.change.includes("%") }]}>{r.change}</td></tr>
           ))}
         </tbody>
       </table>
