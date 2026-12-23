@@ -1,0 +1,215 @@
+---
+const rows = [
+  { name: 'ChatGPT', before: '11.7%', after: '21%', change: '+80%' },
+  { name: 'Claude', before: '26.7%', after: '61%', change: '+128%' },
+  { name: 'Perplexity', before: '10%', after: '59%', change: '+490%' },
+  { name: 'Gemini', before: 'N/A', after: '57%', change: 'First measurement' },
+];
+const steps = [
+  ['Prompt research', 'I picked 20 high-intent questions, the kind people ask right before hiring someone like her, and used them as the prompts to track her visibility.'],
+  ['Initial audit', 'My audit program ran every prompt 5 times on ChatGPT, Claude, and Perplexity with web search on, then automatically logged every answer and whether she was named.'],
+  ['Re-audits', 'I re-ran the full audit several times from late August to early September to measure the change.'],
+  ['ChatGPT diagnosis', 'I tracked the exact searches ChatGPT runs and checked where her pages rank for them, to determine why it lagged.'],
+  ['Video', 'I embedded her own YouTube videos in 3 of the articles, each matching its article’s topic. YouTube is Perplexity’s most-cited site (Ahrefs, 2025).'],
+  ['Articles', 'I wrote 5 in-depth articles, each aimed at a prompt where AI never named her. Two use the “best X” list format, which Ahrefs found makes up 43.8% of ChatGPT’s citations for those questions. Every article is built for AI to cite, with her credentials, press citations, and a call to action in plain text.'],
+  ['Press', 'I added her press coverage from Fortune, the New York Times, Forbes, and Entrepreneur to every article, with links to the original pieces.'],
+  ['FAQ', 'I added an FAQ to her consulting page with 7 questions, each targeting a prompt I was tracking.'],
+  ['Site copy', 'I rewrote her homepage credentials, press mentions, and other key copy as plain text AI can crawl and cite. Her press logos had been images AI couldn’t read.'],
+  ['Indexing', 'I submitted all new content to Google Search Console and Bing Webmaster Tools.'],
+];
+const url = 'https://fwvisibility.com/zenfounder-case-study/';
+const title = 'ZenFounder Case Study · FW Visibility';
+const desc = 'ZenFounder went from 16% to 49.5% AI visibility in 2 months. Before and after scores for ChatGPT, Claude, Perplexity, and Gemini, and how I did it.';
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'ZenFounder Case Study: From Invisible to Dominant',
+  description: desc,
+  mainEntityOfPage: url,
+  author: { '@type': 'Person', name: 'Fisher Walling', url: 'https://fwvisibility.com/' },
+  publisher: { '@type': 'Organization', name: 'FW Visibility', url: 'https://fwvisibility.com/' },
+});
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={url} />
+  <meta property="og:url" content={url} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:type" content="article" />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script is:inline type="application/ld+json" set:html={ld} />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0f0f0f; --white: #f9f9f7; --accent: #0047FF; --accent-light: #4D7FFF;
+      --muted: #555; --border: rgba(15,15,15,0.1);
+      --display: 'Space Grotesk', sans-serif; --mono: 'Space Mono', monospace;
+    }
+    body { font-family: var(--display); background: var(--white); color: var(--black); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; background: rgba(249,249,247,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .logo { display: inline-flex; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; color: var(--black); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--black); }
+    .nav-links .nav-cta { background: var(--accent); color: var(--white); padding: 0.5rem 1.25rem; border-radius: 4px; font-weight: 600; }
+    .nav-links .nav-cta:hover { opacity: 0.85; color: var(--white); }
+
+    .section { padding: 6rem 3rem; }
+    .inner { max-width: 1000px; margin: 0 auto; }
+    .dark { background: var(--black); color: var(--white); }
+    .eyebrow { display: block; font-family: var(--mono); font-size: 1.1rem; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .dark .eyebrow { color: var(--accent-light); }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+
+    .hero { padding-top: 10rem; }
+    .client { font-size: 1.4rem; font-weight: 300; color: rgba(255,255,255,0.65); margin: 1rem 0 2rem; }
+    .lead { font-size: 1.25rem; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,0.85); max-width: 720px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; }
+    .stat { padding: 1.75rem 2rem; border-left: 1px solid rgba(255,255,255,0.1); }
+    .stat:first-child { border-left: none; }
+    .stat b { display: block; font-size: 2.75rem; line-height: 1; letter-spacing: -0.03em; color: var(--accent-light); margin-bottom: 0.6rem; }
+    .stat span { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+
+    .body { font-size: 1.125rem; font-weight: 300; line-height: 1.7; color: var(--muted); }
+    .body strong { color: var(--black); font-weight: 600; }
+    .metric { margin: 2rem 0 3rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th { font-family: var(--mono); font-size: 0.875rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 2px solid var(--border); }
+    td { padding: 1.25rem 1rem 1.25rem 0; border-bottom: 1px solid var(--border); font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; }
+    tbody th { font-family: var(--display); font-size: 1.125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--black); border-bottom-width: 1px; }
+    .before { color: rgba(15,15,15,0.55); }
+    .after { color: #2a8437; }
+    .change { font-size: 1.25rem; color: #2a8437; }
+    .result { background: var(--black); color: var(--white); border-radius: 8px; padding: 2.25rem; margin: 3rem 0; }
+    .label { font-family: var(--mono); font-size: 0.875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .result .label, .signal .label { color: var(--accent-light); }
+    .result p:last-child { font-size: 1.3rem; line-height: 1.55; }
+
+    .steps-title { font-size: 1.4rem; font-weight: 600; margin: 1.5rem 0 2rem; }
+    .steps { list-style: none; columns: 2; column-gap: 4rem; }
+    .steps li { break-inside: avoid; padding-bottom: 1.75rem; font-size: 1.125rem; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,0.85); }
+    .steps strong { font-weight: 600; color: var(--white); }
+    .signal { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; margin-top: 2rem; padding: 2.25rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; }
+    .signal p:last-child { font-size: 1.125rem; line-height: 1.7; color: rgba(255,255,255,0.85); }
+    .signal b { font-size: 3.5rem; line-height: 1; letter-spacing: -0.03em; color: #28c840; }
+
+    .cta { background: var(--accent); color: var(--white); text-align: center; }
+    .cta h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 2rem; }
+    .btn { display: inline-block; background: var(--white); color: var(--accent); padding: 0.9rem 2rem; border-radius: 4px; text-decoration: none; font-weight: 600; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    footer { padding: 2rem 3rem; display: flex; align-items: center; justify-content: space-between; }
+    footer p { font-family: var(--mono); font-size: 0.875rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links li { display: none; }
+      .nav-links li:last-child { display: block; }
+      .section { padding: 4rem 1.5rem; }
+      .hero { padding-top: 8rem; }
+      .steps { columns: 1; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); }
+      .stat:first-child { border-top: none; }
+      thead th { font-size: 0.7rem; letter-spacing: 0.04em; }
+      tbody th { font-size: 0.95rem; }
+      td { font-size: 1.25rem; padding-right: 0.5rem; }
+      .change { font-size: 0.95rem; letter-spacing: 0; }
+      .signal { grid-template-columns: 1fr; gap: 1.5rem; }
+      .result, .signal { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">FW&nbsp;<span>Visibility</span></a>
+  <ul class="nav-links">
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#process">Process</a></li>
+    <li><a href="/#methodology">Methodology</a></li>
+    <li><a href="/#case-study">Case Study</a></li>
+    <li><a href="/#cta" class="nav-cta">Get an audit</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="section dark hero">
+    <div class="inner">
+      <span class="eyebrow">// Client case study</span>
+      <h1>From Invisible<br /> to Dominant.</h1>
+      <p class="client">ZenFounder · Dr. Sherry Walling</p>
+      <p class="lead">Dr. Sherry Walling is one of the few clinical psychologists specializing in startup founder mental health. Despite being one of the most credentialed practitioners in her niche, AI chatbots were failing to recommend her when founders searched for exactly what she offers. Here’s what I did about it.</p>
+      <div class="stats">
+        <div class="stat"><b>3×</b> <span>Overall visibility improvement</span></div>
+        <div class="stat"><b>59%</b> <span>Perplexity score after FW Visibility</span></div>
+        <div class="stat"><b>61%</b> <span>Claude score after FW Visibility</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="inner">
+      <span class="eyebrow">// 01 · Results</span>
+      <h2>Before and after.</h2>
+      <p class="body metric"><strong>What is the visibility score, and why does it matter?</strong> Someone asking AI “who should I hire for X?” is comparing options, like Googling “best X near me.” I pick 20 high-intent questions, the kind people ask right before they buy, and run each one 5 times per platform. The visibility score is the percentage of those answers that name your brand. If AI never mentions you, you’re out before the comparison even starts.</p>
+      <table>
+        <thead><tr><th scope="col">Platform</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr><th scope="row">{r.name}</th><td class="before">{r.before}</td><td class="after">{r.after}</td><td class="change">{r.change}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="result">
+        <p class="label">Key result</p>
+        <p>Before, Dr. Walling was nearly invisible on the exact questions her ideal clients were asking. Two months later, she’s being named in the majority of answers on three of four major AI platforms. No paid ads or link buying, just content built for what AI actually cites.</p>
+      </div>
+      <h3 class="label">Why ChatGPT is behind</h3>
+      <p class="body">ChatGPT nearly doubled, but it’s still the lowest. In my testing, it runs one web search per question and only reads the top few results, and her new articles aren’t ranking there yet. They also don’t have links from other sites. Next, I’m getting them linked from her podcast and LinkedIn, and tuning her homepage for these searches.</p>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="inner">
+      <span class="eyebrow">// 02 · How I did it</span>
+      <h2>The methodology.</h2>
+      <h3 class="steps-title">What I did for ZenFounder</h3>
+      <ul class="steps">
+        {steps.map(([name, text]) => <li><strong>{name}:</strong> {text}</li>)}
+      </ul>
+      <div class="signal">
+        <div>
+          <p class="label">Conversion signal</p>
+          <p>Lead volume (through client form submissions) rose 160% after the new content went live, tracking the same trajectory as her visibility scores.</p>
+        </div>
+        <b>+160%</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <h2>Find out how often AI names you.</h2>
+    <a href="/#cta" class="btn">Get your $250 audit →</a>
+  </section>
+</main>
+
+<footer>
+  <a href="/" class="logo">FW&nbsp;<span>Visibility</span></a>
+  <p>&copy; 2026 FW Visibility</p>
+</footer>
+
+</body>
+</html>
